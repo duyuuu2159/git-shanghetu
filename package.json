@@ -2,12 +2,37 @@
   "name": "git-shanghetu",
   "version": "1.0.0",
   "description": "Your GitHub profile as a Song-dynasty river scroll. 输入 GitHub 用户名，生成一卷属于你的清明上河图。",
-  "keywords": ["github-profile", "github-readme", "svg", "generative-art", "chinese-painting", "qingming", "procedural-generation"],
+  "keywords": [
+    "github-profile",
+    "github-readme",
+    "svg",
+    "generative-art",
+    "chinese-painting",
+    "qingming",
+    "procedural-generation"
+  ],
   "type": "module",
   "main": "src/index.js",
-  "bin": { "git-shanghetu": "cli.js" },
-  "files": ["src", "cli.js", "licenses", "LICENSE"],
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test", "bundle": "node tools/bundle.mjs dist/git-shanghetu.html" },
-  "license": "MIT"
+  "bin": {
+    "git-shanghetu": "cli.js"
+  },
+  "files": [
+    "src",
+    "cli.js",
+    "licenses",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "bundle": "node tools/bundle.mjs dist/git-shanghetu.html"
+  },
+  "license": "MIT",
+  "homepage": "https://duyuuu2159.github.io/git-shanghetu/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duyuuu2159/git-shanghetu.git"
+  }
 }

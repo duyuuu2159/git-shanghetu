@@ -1,4 +1,4 @@
-<a href="https://OWNER.github.io/git-shanghetu/">
+<a href="https://duyuuu2159.github.io/git-shanghetu/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/shanghetu-night.svg">
     <img alt="An animated Song-dynasty river scroll drawn from a GitHub profile" src="docs/shanghetu.svg" width="100%">
@@ -9,7 +9,7 @@
 
 **Type a GitHub username, get a Song-dynasty river scroll. Every repo is a shop on the bank.**
 
-[Unroll yours](https://OWNER.github.io/git-shanghetu/) · [简体中文](README.zh-CN.md)
+[Unroll yours](https://duyuuu2159.github.io/git-shanghetu/) · [简体中文](README.zh-CN.md)
 
 *Along the River During the Qingming Festival* is a five-metre painting of one busy day in the Song capital, about nine hundred years ago. This project paints that day with your repos in it. Rust is a blacksmith. Go is a Go parlour. TypeScript is a licensed wine house, and JavaScript is the tavern that has to buy from it.
 
@@ -22,10 +22,10 @@
 
 ## Put it on your profile
 
-**Quick way.** Open [the page](https://OWNER.github.io/git-shanghetu/), type your name, press **Add to README**, and download the two files. Add them to your profile repo (`you/you`) and paste:
+**Quick way.** Open [the page](https://duyuuu2159.github.io/git-shanghetu/), type your name, press **Add to README**, and download the two files. Add them to your profile repo (`you/you`) and paste:
 
 ```html
-<a href="https://OWNER.github.io/git-shanghetu/">
+<a href="https://duyuuu2159.github.io/git-shanghetu/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="shanghetu-night.svg">
     <img alt="Git 上河图" src="shanghetu.svg" width="100%">
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: OWNER/git-shanghetu@v1
+      - uses: duyuuu2159/git-shanghetu@v1
         with: { out: shanghetu }
       - run: |
           git config user.name "github-actions[bot]"
@@ -123,7 +123,7 @@ Anything else keeps a general store. **Is your language missing, or do you have 
 ## Run it yourself
 
 ```sh
-git clone https://github.com/OWNER/git-shanghetu && cd git-shanghetu
+git clone https://github.com/duyuuu2159/git-shanghetu && cd git-shanghetu
 npx serve .                                 # the page
 node cli.js <username> --out dist           # the two README files
 node cli.js <username> --kind poster        # or scroll, or banner

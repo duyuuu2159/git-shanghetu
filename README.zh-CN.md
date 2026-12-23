@@ -1,4 +1,4 @@
-<a href="https://OWNER.github.io/git-shanghetu/">
+<a href="https://duyuuu2159.github.io/git-shanghetu/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/shanghetu-night.svg">
     <img alt="由 GitHub 主页画成的动态清明上河图" src="docs/shanghetu.svg" width="100%">
@@ -9,7 +9,7 @@
 
 **输入 GitHub 用户名，得到一卷你自己的清明上河图。每个仓库都是河边的一家店。**
 
-[现在就开卷](https://OWNER.github.io/git-shanghetu/) · [English](README.md)
+[现在就开卷](https://duyuuu2159.github.io/git-shanghetu/) · [English](README.md)
 
 《清明上河图》画的是九百年前汴京热闹的一天，全长五米多。这个项目把你的仓库画进那一天：Rust 是铁匠铺，Go 是棋馆，TypeScript 是有官府执照的正店，JavaScript 是从正店进酒的脚店。
 
@@ -22,10 +22,10 @@
 
 ## 放进你的 GitHub 主页
 
-**最快的办法。** 打开[网页](https://OWNER.github.io/git-shanghetu/)，输入用户名，点「放进主页」，下载两个文件，传进你的主页仓库（`你/你`），再贴上：
+**最快的办法。** 打开[网页](https://duyuuu2159.github.io/git-shanghetu/)，输入用户名，点「放进主页」，下载两个文件，传进你的主页仓库（`你/你`），再贴上：
 
 ```html
-<a href="https://OWNER.github.io/git-shanghetu/">
+<a href="https://duyuuu2159.github.io/git-shanghetu/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="shanghetu-night.svg">
     <img alt="Git 上河图" src="shanghetu.svg" width="100%">
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: OWNER/git-shanghetu@v1
+      - uses: duyuuu2159/git-shanghetu@v1
         with: { out: shanghetu }
       - run: |
           git config user.name "github-actions[bot]"
@@ -123,7 +123,7 @@ jobs:
 ## 自己运行
 
 ```sh
-git clone https://github.com/OWNER/git-shanghetu && cd git-shanghetu
+git clone https://github.com/duyuuu2159/git-shanghetu && cd git-shanghetu
 npx serve .                                 # 网页
 node cli.js <用户名> --out dist              # 放进主页的两个文件
 node cli.js <用户名> --kind poster           # 也可以是 scroll 或 banner
