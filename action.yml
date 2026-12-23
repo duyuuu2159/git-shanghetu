@@ -1,0 +1,26 @@
+name: Git 上河图
+description: Paint your public repos as a Song-dynasty river scroll, as an animated SVG for your profile README.
+branding: { icon: feather, color: orange }
+inputs:
+  user:
+    description: GitHub username to paint
+    default: ${{ github.repository_owner }}
+  out:
+    description: Folder for shanghetu.svg and shanghetu-night.svg
+    default: dist
+  shops:
+    description: How many repos to show at most
+    default: '14'
+  token:
+    description: Token for reading public data at a higher rate limit
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        GSH_USER: ${{ inputs.user }}
+        GSH_OUT: ${{ inputs.out }}
+        GSH_SHOPS: ${{ inputs.shops }}
+      run: node "$GITHUB_ACTION_PATH/cli.js" "$GSH_USER" --out "$GSH_OUT" --shops "$GSH_SHOPS"
