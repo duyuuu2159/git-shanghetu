@@ -1,0 +1,72 @@
+:root{--paper:#f2e6c6;--ink:#2a1d12;--line:#33271b;--red:#a8321f;--dim:#6d5a3e;--silk:#d2b983;--shade:rgba(60,40,15,.28)}
+body[data-theme=night]{--paper:#17213c;--ink:#f0dcaa;--line:#d9b36a;--red:#c9482c;--dim:#b7a57c;--silk:#121b33;--shade:rgba(0,0,0,.5)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--silk);color:var(--ink);font:16px/1.55 "Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,Georgia,serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+#stage{position:fixed;inset:0;background:var(--silk);overflow:hidden}
+#view{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:0;cursor:grab;touch-action:manipulation}
+#view::-webkit-scrollbar{display:none}
+#view.drag{cursor:grabbing;user-select:none}
+#view svg{display:block;height:100%;width:auto;max-width:none}
+#view .shop,#view [data-spot]{cursor:pointer}
+#view.fade{animation:fade .5s ease both}
+#view.unroll{animation:unroll 1.7s cubic-bezier(.3,.05,.2,1) both}
+@keyframes fade{from{opacity:.15}}
+@keyframes unroll{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+#rod{position:absolute;top:-6px;bottom:-6px;right:0;width:26px;border-radius:8px;opacity:0;pointer-events:none;background:linear-gradient(90deg,#2d1a0d,#7a4a26 30%,#a97445 48%,#6b3f20 70%,#24140a);box-shadow:-6px 0 18px var(--shade),6px 0 18px var(--shade)}
+#rod.go{animation:rod 1.7s cubic-bezier(.3,.05,.2,1) both}
+@keyframes rod{0%{transform:translateX(0);opacity:1}92%{opacity:1}100%{transform:translateX(-100vw);opacity:0}}
+
+#slip{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));padding:26px 24px 20px;background:var(--paper);border:1.5px solid var(--line);outline:1px solid var(--line);outline-offset:-7px;box-shadow:0 12px 40px var(--shade);text-align:center;transition:opacity .3s}
+#brand{margin:0 0 6px;font-size:0;line-height:0}
+#brand svg{height:64px;max-width:100%;fill:var(--ink)}
+#slip p{margin:8px 0}
+.ask{display:flex;gap:8px;margin:16px 0 8px}
+.ask input{flex:1;height:48px;padding:0 14px;font-size:17px;background:transparent;border:1.5px solid var(--line);border-radius:0;-webkit-appearance:none;appearance:none}
+.ask input::placeholder{color:var(--dim)}
+#open{height:48px;padding:0 20px;border:0;background:var(--red);color:#fbeed0;font-size:17px;letter-spacing:.1em}
+#open:disabled{opacity:.6}
+#say{min-height:1.5em;font-size:15px;color:var(--red)}
+body[data-theme=night] #say{color:#ff9d7a}
+#say:empty{display:none}
+#samples{font-size:15px;color:var(--dim)}
+#samples button{padding:9px 4px;background:none;border:0;border-bottom:1px solid currentColor;color:var(--ink)}
+body.open #slip:not(.show){display:none}
+
+#tools{position:fixed;z-index:4;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;max-width:calc(100vw - 16px);background:var(--paper);border:1.5px solid var(--line);box-shadow:0 6px 22px var(--shade)}
+#tools button{min-height:46px;padding:0 15px;background:none;border:0;border-right:1px solid color-mix(in srgb,var(--line) 35%,transparent);white-space:nowrap}
+#tools button:last-child{border:0;background:var(--red);color:#fbeed0}
+#lang{position:fixed;z-index:4;top:calc(12px + env(safe-area-inset-top));right:14px;min-width:44px;height:44px;background:var(--paper);border:1.5px solid var(--line)}
+#eggs{position:fixed;z-index:4;top:calc(12px + env(safe-area-inset-top));left:14px;padding:9px 14px;background:var(--paper);border:1.5px solid var(--line);font-size:15px}
+#mini{position:fixed;z-index:3;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));height:30px;opacity:.92;cursor:pointer;touch-action:none}
+#mini svg{display:block;width:100%;height:100%;overflow:visible}
+#mini .m{fill:var(--line);opacity:.62}
+#mini .w{fill:var(--red);fill-opacity:.16;stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke}
+
+#card{position:fixed;z-index:6;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100vw - 24px));max-height:60vh;overflow:auto;padding:18px 20px 16px;background:var(--paper);border:1.5px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;box-shadow:0 12px 36px var(--shade)}
+#card h2,#sheet h2{margin:0 36px 4px 0;font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+#card p{margin:6px 0}
+#card .why{font-size:17px}
+#card .facts{color:var(--dim);font-size:15px}
+#card a,#sheet a{color:var(--red);display:inline-block;padding:8px 0}
+body[data-theme=night] #card a,body[data-theme=night] #sheet a{color:#ff9d7a}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;font-size:22px;line-height:1}
+#sheet{position:fixed;z-index:7;inset:0;overflow:auto;background:var(--shade);padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+#sheet>div{position:relative;margin:4vh auto 0;width:min(660px,100%);padding:22px 22px 18px;background:var(--paper);border:1.5px solid var(--line)}
+#sheet pre{margin:8px 0;padding:12px;overflow:auto;background:color-mix(in srgb,var(--line) 9%,transparent);font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+#sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#sheet .row button,#sheet .copy{min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--line)}
+#sheet .row button.main{background:var(--red);border-color:var(--red);color:#fbeed0}
+#sheet h3{margin:18px 0 4px;font-size:17px}
+@media(max-width:560px){
+  #tools{left:8px;right:8px;transform:none;max-width:none}
+  #tools button{flex:1 1 auto;padding:0 6px;font-size:15px}
+  #zoom{display:none}
+  #slip{padding:22px 18px 16px}
+  #brand svg{height:52px}
+}
+@media(prefers-reduced-motion:reduce){#view.unroll,#rod.go,#view.fade{animation:none}#rod{display:none}}

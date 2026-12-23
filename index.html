@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Git 上河图</title>
+<meta name="description" content="输入 GitHub 用户名，把你的仓库画成一卷清明上河图。Your GitHub profile as a Song-dynasty river scroll.">
+<meta property="og:title" content="Git 上河图 · Along the Git River">
+<meta property="og:description" content="Your GitHub profile as a Song-dynasty river scroll.">
+<meta property="og:image" content="https://OWNER.github.io/git-shanghetu/docs/social.jpg">
+<meta name="theme-color" content="#dcc696">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body data-theme="day">
+<main id="stage" aria-live="polite">
+  <div id="view" tabindex="0" role="img" aria-label="Git 上河图"></div>
+  <div id="rod" aria-hidden="true"></div>
+</main>
+
+<form id="slip" autocomplete="off">
+  <h1 id="brand"></h1>
+  <p id="lead" data-t="lead"></p>
+  <div class="ask">
+    <input id="login" name="login" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" data-ph="ph" aria-label="GitHub username">
+    <button id="open" type="submit" data-t="open"></button>
+  </div>
+  <p id="say" role="status"></p>
+  <p id="samples"></p>
+</form>
+
+<div id="mini" aria-hidden="true"></div>
+<nav id="tools" hidden>
+  <button id="again" type="button" data-t="again"></button>
+  <button id="light" type="button"></button>
+  <button id="tour" type="button"></button>
+  <button id="zoom" type="button" data-t="zoom"></button>
+  <button id="save" type="button" data-t="save"></button>
+  <button id="home" type="button" data-t="home"></button>
+</nav>
+<button id="lang" type="button"></button>
+<output id="eggs" hidden></output>
+
+<aside id="card" hidden></aside>
+<div id="sheet" hidden></div>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>
