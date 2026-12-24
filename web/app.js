@@ -380,7 +380,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ${o}/git-shanghetu@v1
+      - uses: ${o}/git-shanghetu@main
         with: { out: shanghetu }
       - run: |
           git config user.name "github-actions[bot]"

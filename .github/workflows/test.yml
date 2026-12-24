@@ -1,5 +1,7 @@
 name: test
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -8,3 +10,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --test
+
+  # The action itself, on live data. The painted scrolls are attached to the run.
+  scroll:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        user: ['${{ github.repository_owner }}', octocat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          user: ${{ matrix.user }}
+      - run: |
+          for f in dist/shanghetu.svg dist/shanghetu-night.svg; do
+            python3 -c 'import sys, xml.dom.minidom as x; x.parse(sys.argv[1])' "$f"
+            ls -l "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scroll-${{ matrix.user }}
+          path: dist
