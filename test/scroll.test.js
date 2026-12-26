@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { paint, banner, poster, profile, fetchProfile, samples, trades, tradeOf } from '../src/index.js';
 import { props } from '../src/props.js';
@@ -140,4 +142,15 @@ test('the command line writes both files', async () => {
   const files = await run(['first-commit', '--sample', '--out', dir]);
   assert.deepEqual(files.map((f) => path.basename(f)), ['shanghetu.svg', 'shanghetu-night.svg']);
   files.forEach((f) => wellFormed(fs.readFileSync(f, 'utf8')));
+});
+
+test('CLI entry point works from a path with spaces and non-ASCII characters', (t) => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gsh 鱼 #'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  for (const name of ['cli.js', 'package.json', 'src']) {
+    fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
+  }
+  execFileSync(process.execPath, ['cli.js', 'first-commit', '--sample', '--theme', 'day'], { cwd: dir });
+  wellFormed(fs.readFileSync(path.join(dir, 'dist', 'shanghetu.svg'), 'utf8'));
 });

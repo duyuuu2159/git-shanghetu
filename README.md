@@ -7,9 +7,9 @@
 
 # Git 上河图 · Along the Git River
 
-**Type a GitHub username, get a Song-dynasty river scroll. Every repo is a shop on the bank.**
+[简体中文](README.zh-CN.md)　·　**[Unroll yours](https://duyuuu2159.github.io/git-shanghetu/)**　·　**[Put it on your profile](#start-here)**　·　[All projects](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.md)
 
-[Unroll yours](https://duyuuu2159.github.io/git-shanghetu/) · [简体中文](README.zh-CN.md)
+**Type a GitHub username, get a Song-dynasty river scroll. Every repo is a shop on the bank.**
 
 *Along the River During the Qingming Festival* is a five-metre painting of one busy day in the Song capital, about nine hundred years ago. This project paints that day with your repos in it. Rust is a blacksmith. Go is a Go parlour. TypeScript is a licensed wine house, and JavaScript is the tavern that has to buy from it.
 
@@ -19,6 +19,8 @@
 - It all runs in your browser: no sign-in, no server, no tracking, no dependencies.
 
 ![The rainbow bridge by day and by night](docs/bridge.jpg)
+
+<a name="start-here"></a>
 
 ## Put it on your profile
 
@@ -139,3 +141,7 @@ Node 20 or later. There is nothing to install and nothing to build. `src/scene.j
 - The profile in the pictures, `zhang-zeduan`, and its repos are invented.
 
 Code: [MIT](LICENSE).
+
+---
+
+Explore next　·　[LoreRail](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/lorerail) — Story paths

@@ -30,6 +30,6 @@ export async function run(argv, env = process.env) {
   return files;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url))) {
   run(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }

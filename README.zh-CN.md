@@ -7,9 +7,9 @@
 
 # Git 上河图
 
-**输入 GitHub 用户名，得到一卷你自己的清明上河图。每个仓库都是河边的一家店。**
+[English](README.md)　·　**[现在就开卷](https://duyuuu2159.github.io/git-shanghetu/)**　·　**[放进你的 GitHub 主页](#start-here)**　·　[项目目录](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.zh-CN.md)
 
-[现在就开卷](https://duyuuu2159.github.io/git-shanghetu/) · [English](README.md)
+**输入 GitHub 用户名，得到一卷你自己的清明上河图。每个仓库都是河边的一家店。**
 
 《清明上河图》画的是九百年前汴京热闹的一天，全长五米多。这个项目把你的仓库画进那一天：Rust 是铁匠铺，Go 是棋馆，TypeScript 是有官府执照的正店，JavaScript 是从正店进酒的脚店。
 
@@ -19,6 +19,8 @@
 - 全在你的浏览器里画完：不用登录，没有服务器，不收集数据，零依赖。
 
 ![虹桥的白天与夜晚](docs/bridge.jpg)
+
+<a name="start-here"></a>
 
 ## 放进你的 GitHub 主页
 
@@ -139,3 +141,7 @@ node --test                                 # 测试
 - 图中的 `zhang-zeduan` 和这些仓库都是虚构的示例。
 
 代码许可：[MIT](LICENSE)。
+
+---
+
+接着逛　·　[LoreRail](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/lorerail) — 分支故事
